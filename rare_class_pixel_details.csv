@@ -1,0 +1,9 @@
+Class_ID,Class_Name,Timepoint,Filename,Pixel_Count,Percentage_of_Image
+11,SRF,baseline,112_baseline_H.png,702,0.1872
+11,SRF,baseline,18_baseline_V.png,94,0.02507
+12,PED,baseline,60_baseline_H.png,57,0.0152
+12,PED,baseline,155_baseline_H.png,345,0.092
+12,PED,baseline,60_baseline_V.png,75,0.02
+12,PED,baseline,469_baseline_V.png,4,0.00107
+12,PED,baseline,164_baseline_V.png,838,0.22347
+12,PED,baseline,448_baseline_H.png,1,0.00027

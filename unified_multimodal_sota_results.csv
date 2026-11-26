@@ -1,0 +1,27 @@
+Target,Model_Key,Model_Name,ROC_AUC,Accuracy,Balanced_Accuracy,Sensitivity,Specificity,F1_Score,Brier_Score,Optimal_Threshold
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),prior_clin_lr,Prior Literature: Clinical-Only Logistic Regression,0.7072,67.95,67.76,70.24,65.28,0.7024,0.2172,0.541
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),prior_clin_rf,Prior Literature: Classical Random Forest (Shah et al.),0.6832,68.59,67.86,77.38,58.33,0.7263,0.2247,0.508
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),prior_clin_xgb,Prior Literature: Classical XGBoost (Clinical Baseline),0.6639,65.38,65.77,60.71,70.83,0.6538,0.2337,0.555
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),prior_naive_fusion,Prior Literature: Naive Late Feature Concatenation,0.6076,61.54,61.41,63.1,59.72,0.6386,0.2859,0.535
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),arch_retfound_ridge,Architecture 1: RETFound OCT Foundation MAE (Zhou et al.),0.5833,58.97,60.12,45.24,75.0,0.5429,0.2617,0.609
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),arch_retina_gnn,Architecture 2: RetinaCrossAttentionGNN (Topological Graph),0.7283,69.87,70.83,58.33,83.33,0.6759,0.2707,0.888
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),arch_catboost_morph,Architecture 3: Tuned CatBoost + Biophysical Morphometrics,0.6602,66.03,65.08,77.38,52.78,0.7104,0.2331,0.47
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),arch_lightgbm_morph,Architecture 4: Tuned LightGBM + Microstructural Biomarkers,0.6354,61.54,62.4,51.19,73.61,0.589,0.239,0.625
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),arch_extratrees_morph,Architecture 5: ExtraTrees Ensemble + Post-op Regeneration,0.6844,67.31,66.37,78.57,54.17,0.7213,0.2238,0.508
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),arch_svc_rbf,Architecture 6: Non-linear Support Vector Machine (RBF),0.6585,68.59,68.35,71.43,65.28,0.7101,0.2319,0.551
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),ours_soft_voting,Proposed Omni: Heterogeneous Soft-Voting Multi-Stream,0.733,71.15,71.33,69.05,73.61,0.7205,0.2101,0.578
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),ours_calibrated_stack,Proposed Omni: Level-1 Calibrated Stacking Meta-Learner,0.6763,68.59,67.26,84.52,50.0,0.7435,0.2276,0.444
+Target 1: Visual Acuity >= 70 letters (20/40 Snellen),ours_brier_bayesian,Proposed Omni: Bayesian Inverse-Brier Multi-Modal Stacking,0.6923,69.23,67.66,88.1,47.22,0.7551,0.2191,0.47
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),prior_clin_lr,Prior Literature: Clinical-Only Logistic Regression,0.7731,76.28,76.59,74.73,78.46,0.7861,0.1938,0.578
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),prior_clin_rf,Prior Literature: Classical Random Forest (Shah et al.),0.7368,69.23,67.69,76.92,58.46,0.7447,0.2034,0.531
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),prior_clin_xgb,Prior Literature: Classical XGBoost (Clinical Baseline),0.732,68.59,69.12,65.93,72.31,0.7101,0.2054,0.631
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),prior_naive_fusion,Prior Literature: Naive Late Feature Concatenation,0.5153,52.56,55.82,36.26,75.38,0.4714,0.3245,0.782
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),arch_retfound_ridge,Architecture 1: RETFound OCT Foundation MAE (Zhou et al.),0.4566,44.87,51.65,10.99,92.31,0.1887,0.2985,0.805
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),arch_retina_gnn,Architecture 2: RetinaCrossAttentionGNN (Topological Graph),0.5113,54.49,53.96,57.14,50.77,0.5943,0.4061,0.5
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),arch_catboost_morph,Architecture 3: Tuned CatBoost + Biophysical Morphometrics,0.729,68.59,68.68,68.13,69.23,0.7168,0.2083,0.607
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),arch_lightgbm_morph,Architecture 4: Tuned LightGBM + Microstructural Biomarkers,0.7038,69.23,68.57,72.53,64.62,0.7333,0.2178,0.592
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),arch_extratrees_morph,Architecture 5: ExtraTrees Ensemble + Post-op Regeneration,0.7587,70.51,70.11,72.53,67.69,0.7416,0.2003,0.564
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),arch_svc_rbf,Architecture 6: Non-linear Support Vector Machine (RBF),0.6443,62.82,63.96,57.14,70.77,0.642,0.2287,0.59
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),ours_soft_voting,Proposed Omni: Heterogeneous Soft-Voting Multi-Stream,0.6852,62.82,65.49,49.45,81.54,0.6081,0.2163,0.646
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),ours_calibrated_stack,Proposed Omni: Level-1 Calibrated Stacking Meta-Learner,0.7014,70.51,67.69,84.62,50.77,0.77,0.2188,0.441
+Target 2: Visual Improvement >= 15-letter gain (FDA Standard),ours_brier_bayesian,Proposed Omni: Bayesian Inverse-Brier Multi-Modal Stacking,0.7189,66.67,67.91,60.44,75.38,0.679,0.2084,0.626

@@ -1,0 +1,34 @@
+# Raw OCT Scans and Masks (Total ~1.1GB, excluded from git)
+baseline/
+2weeks/
+3months/
+6months/
+12months/
+24months/
+48months/
+quality_assessment/
+
+# Large Foundation Model Weights & Binary Checkpoints
+retfound_weights/
+*.pth
+*.pt
+*.bin
+*.onnx
+
+# Archives and Temporary Data
+*.zip
+*.tar.gz
+102303486/
+102303486.zip
+
+# Python & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+catboost_info/
+.ipynb_checkpoints/
+*.log
+
+# System & OS Files
+.DS_Store
+Thumbs.db

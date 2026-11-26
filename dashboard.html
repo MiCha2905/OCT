@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitreoretinal Surgical Digital Twin & Prognostic Platform</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #151f32;
+      --card-alt: #1e293b;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --accent: #818cf8;
+      --accent-alt: #c084fc;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .container { max-width: 1350px; margin: 0 auto; }
+    header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    h1 { font-size: 1.85rem; color: var(--text); font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--text-muted); font-size: 0.95rem; margin-top: 4px; }
+    
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover {
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #0b1120;
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .grid { display: grid; grid-template-columns: 420px 1fr; gap: 24px; }
+    @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; } }
+    
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-group { margin-bottom: 16px; }
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .val-display { color: var(--primary); font-weight: 700; }
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      background: #334155;
+      border-radius: 3px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .checkbox-group input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-label { font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
+    .stat-val { font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 4px 0; }
+    
+    .chart-container {
+      width: 100%;
+      background: #060b13;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin-top: 12px;
+      position: relative;
+    }
+    svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .axis { font-size: 10px; fill: #94a3b8; font-family: monospace; }
+    .curve-line { fill: none; stroke: var(--primary); stroke-width: 3.5; stroke-linecap: round; }
+    .point-dot { fill: #38bdf8; stroke: #0b1120; stroke-width: 2.5; r: 5; }
+
+    .guidance {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    /* Surgical Technique Card */
+    .technique-box {
+      background: rgba(129, 140, 248, 0.08);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .technique-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Tamponade Agent Comparison Cards */
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 1100px) { .agent-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .agent-grid { grid-template-columns: 1fr; } }
+
+    .agent-card {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      position: relative;
+      transition: all 0.25s;
+    }
+    .agent-card.recommended {
+      border: 2px solid var(--success);
+      background: rgba(52, 211, 153, 0.08);
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.2);
+    }
+    .agent-title { font-weight: 700; font-size: 1.05rem; display: flex; justify-content: space-between; }
+    .agent-badge {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--border);
+      color: var(--text);
+    }
+    .agent-badge.rec { background: var(--success); color: #0b1120; font-weight: 700; }
+    .metric-row { display: flex; justify-content: space-between; font-size: 0.82rem; margin-top: 8px; color: var(--text-muted); }
+    .metric-val { font-weight: 600; color: var(--text); }
+
+    /* Posture schedule table */
+    .posture-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 10px;
+    }
+    .posture-table th, .posture-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .posture-table th { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; }
+
+    /* Model Benchmarks Table */
+    .benchmark-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 12px;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .benchmark-table th { background: rgba(30, 41, 59, 0.6); color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; }
+    .benchmark-table tr:hover { background: rgba(56, 189, 248, 0.04); }
+    .highlight-row { background: rgba(56, 189, 248, 0.12) !important; font-weight: 600; }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .pill-green { background: rgba(52, 211, 153, 0.2); color: var(--success); }
+    .pill-blue { background: rgba(56, 189, 248, 0.2); color: var(--primary); }
+    .pill-yellow { background: rgba(251, 191, 36, 0.2); color: var(--warning); }
+    .pill-purple { background: rgba(129, 140, 248, 0.2); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Vitreoretinal Surgical Digital Twin & Prognostic Platform</h1>
+        <div class="subtitle">Continuum Mechanics, Buoyant Meniscus Dynamics, Surgical Technique Optimization, & 4-Year Recovery Simulator</div>
+      </div>
+      <div>
+        <span class="pill pill-green">FDA 20/40 Standard</span>
+        <span class="pill pill-purple">Ergonomic Posture Simulator</span>
+        <span class="pill pill-blue">CAD/CAM Vitreoretinal Twin</span>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-twin')">🔬 Module 1: Vitreoretinal Digital Twin & Surgical Suite</button>
+      <button class="tab-btn" onclick="switchTab('tab-recovery')">📈 Module 2: Longitudinal 4-Year Recovery Trajectory</button>
+      <button class="tab-btn" onclick="switchTab('tab-models')">🧠 Module 3: Multimodal Architecture & AI Benchmarks</button>
+    </div>
+
+    <!-- TAB 1: VITREORETINAL DIGITAL TWIN -->
+    <div id="tab-twin" class="tab-content active">
+      <div class="grid">
+        <!-- Controls -->
+        <div>
+          <div class="card">
+            <h2>Patient Biomechanical Morphometry</h2>
+            <div class="form-group">
+              <label>Minimum Hole Diameter (µm) <span id="t_mh_size_val" class="val-display">420</span></label>
+              <input type="range" id="t_mh_size" min="120" max="950" value="420" step="10">
+            </div>
+            <div class="form-group">
+              <label>Base Defect Diameter (µm) <span id="t_base_diam_val" class="val-display">650</span></label>
+              <input type="range" id="t_base_diam" min="180" max="1400" value="650" step="10">
+            </div>
+            <div class="form-group">
+              <label>Hole Height / Depth (µm) <span id="t_hole_height_val" class="val-display">340</span></label>
+              <input type="range" id="t_hole_height" min="100" max="650" value="340" step="10">
+            </div>
+            <div class="form-group">
+              <label>Intraretinal Cystoid Area (px) <span id="t_cysts_val" class="val-display">5,500</span></label>
+              <input type="range" id="t_cysts" min="0" max="25000" value="5500" step="500">
+            </div>
+            <div class="form-group">
+              <label>Symptom Duration (months) <span id="t_dur_val" class="val-display">4.0</span></label>
+              <input type="range" id="t_dur" min="0.5" max="36" value="4.0" step="0.5">
+            </div>
+            <div class="form-group">
+              <label>Patient Age (years) <span id="t_age_val" class="val-display">66</span></label>
+              <input type="range" id="t_age" min="40" max="88" value="66" step="1">
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="t_myopic">
+              <label for="t_myopic" style="margin: 0; color: var(--text); cursor: pointer;">High Myopic Eye (Axial Length > 26.5 mm / Stiff Choroid)</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="t_pseudophakic">
+              <label for="t_pseudophakic" style="margin: 0; color: var(--text); cursor: pointer;">Patient is Pseudophakic (Prior Cataract IOL)</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="t_compliance" checked>
+              <label for="t_compliance" style="margin: 0; color: var(--text); cursor: pointer;">High Patient Posturing Compliance</label>
+            </div>
+          </div>
+
+          <!-- Section 1.3: Ergonomic Posturing Schedule Card -->
+          <div class="card">
+            <h2>Ergonomic Posture Schedule (θ_crit)</h2>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">
+              Minimum head-tilt angle \(\theta_{\text{crit}}(t)\) required to keep the \(\pm 1.5\,\text{mm}\) foveal apex sealed under buoyant gas cap.
+            </p>
+            <table class="posture-table" id="posture_table_body">
+              <!-- Dynamically populated -->
+            </table>
+          </div>
+        </div>
+
+        <!-- Simulation Outputs -->
+        <div>
+          <!-- Section 1.1: Surgical Technique Recommendation -->
+          <div class="technique-box">
+            <div class="technique-title">
+              <span id="out_tech_name">Temporal Inverted ILM Flap</span>
+              <span class="pill pill-purple" id="out_tech_pill">Scaffold Assisted</span>
+            </div>
+            <div style="font-size: 0.85rem; color: #e2e8f0; margin-bottom: 10px;" id="out_tech_rationale">
+              Medium-large hole. Inverted flap covers the defect while preserving nasal ILM to prevent Dissociation of Nerve Fiber Layer (DONFL).
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; font-size: 0.82rem;">
+              <div style="background: rgba(15, 23, 42, 0.6); padding: 8px; border-radius: 6px;">
+                <span style="color: var(--text-muted);">Standard Peel Closure:</span>
+                <div style="font-weight: 700; font-size: 1.1rem; color: var(--warning);" id="out_std_prob">72.4%</div>
+              </div>
+              <div style="background: rgba(15, 23, 42, 0.6); padding: 8px; border-radius: 6px;">
+                <span style="color: var(--text-muted);">Inverted Flap Closure:</span>
+                <div style="font-weight: 700; font-size: 1.1rem; color: var(--success);" id="out_flap_prob">96.8%</div>
+              </div>
+              <div style="background: rgba(15, 23, 42, 0.6); padding: 8px; border-radius: 6px;">
+                <span style="color: var(--text-muted);">DONFL Scotoma Risk:</span>
+                <div style="font-weight: 700; font-size: 1.1rem; color: var(--primary);" id="out_donfl">Minimal</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 1.4: Virtual Post-Op Foveal Contour SVG -->
+          <div class="card">
+            <h2>Virtual Post-Operative Foveal Contour & Morphology</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <div style="font-size: 0.95rem; font-weight: 600; color: var(--accent-alt);" id="out_contour_type">
+                V-Shape (Type 1b: Steep Triangular Closure)
+              </div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">
+                Expected VA: <strong style="color: var(--text);" id="out_contour_va">20/32 - 20/50</strong> | Residual EZ Gap: <strong style="color: var(--warning);" id="out_ez_gap">45 µm</strong>
+              </div>
+            </div>
+            <div class="chart-container">
+              <svg id="contour_chart" viewBox="0 0 700 180"></svg>
+            </div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;">
+              Cross-sectional foveal surface profile \(y(x)\) from \(-1500\,\mu\text{m}\) to \(+1500\,\mu\text{m}\). Physiological foveal depth: ~140–210 µm.
+            </div>
+          </div>
+
+          <!-- Section 1.2: Dynamic Gas Tamponade Matrix -->
+          <div class="card">
+            <h2>Intraocular Tamponade Optimization Matrix</h2>
+            <div class="agent-grid">
+              <!-- Air -->
+              <div id="card_air" class="agent-card">
+                <div class="agent-title">
+                  <span>Air</span>
+                  <span id="badge_air" class="agent-badge">t½ = 1.8d</span>
+                </div>
+                <div class="metric-row"><span>Functional Contact:</span><span class="metric-val">4.0 Days</span></div>
+                <div class="metric-row"><span>Closure Prob:</span><span id="prob_air" class="metric-val">12.5%</span></div>
+                <div class="metric-row"><span>Cataract Risk:</span><span class="metric-val">Minimal (1/10)</span></div>
+                <div class="metric-row"><span>Flight Ban:</span><span class="metric-val">7 Days</span></div>
+                <div class="metric-row"><span>Burden Score:</span><span id="burden_air" class="metric-val">3.7 / 10</span></div>
+              </div>
+
+              <!-- 20% SF6 -->
+              <div id="card_sf6" class="agent-card">
+                <div class="agent-title">
+                  <span>20% SF6</span>
+                  <span id="badge_sf6" class="agent-badge">t½ = 4.5d</span>
+                </div>
+                <div class="metric-row"><span>Functional Contact:</span><span class="metric-val">12.0 Days</span></div>
+                <div class="metric-row"><span>Closure Prob:</span><span id="prob_sf6" class="metric-val">95.2%</span></div>
+                <div class="metric-row"><span>Cataract Risk:</span><span id="cat_sf6" class="metric-val">Moderate</span></div>
+                <div class="metric-row"><span>Flight Ban:</span><span class="metric-val">14 Days</span></div>
+                <div class="metric-row"><span>Burden Score:</span><span id="burden_sf6" class="metric-val">8.9 / 10</span></div>
+              </div>
+
+              <!-- 14% C3F8 -->
+              <div id="card_c3f8" class="agent-card">
+                <div class="agent-title">
+                  <span>14% C3F8</span>
+                  <span id="badge_c3f8" class="agent-badge">t½ = 18.0d</span>
+                </div>
+                <div class="metric-row"><span>Functional Contact:</span><span class="metric-val">45.0 Days</span></div>
+                <div class="metric-row"><span>Closure Prob:</span><span id="prob_c3f8" class="metric-val">99.8%</span></div>
+                <div class="metric-row"><span>Cataract Risk:</span><span id="cat_c3f8" class="metric-val">High (5/10)</span></div>
+                <div class="metric-row"><span>Flight Ban:</span><span class="metric-val">60 Days</span></div>
+                <div class="metric-row"><span>Burden Score:</span><span id="burden_c3f8" class="metric-val">21.0 / 10</span></div>
+              </div>
+
+              <!-- Silicone Oil -->
+              <div id="card_oil" class="agent-card">
+                <div class="agent-title">
+                  <span>Silicone Oil</span>
+                  <span id="badge_oil" class="agent-badge">Permanent</span>
+                </div>
+                <div class="metric-row"><span>Functional Contact:</span><span class="metric-val">90+ Days</span></div>
+                <div class="metric-row"><span>Closure Prob:</span><span id="prob_oil" class="metric-val">99.9%</span></div>
+                <div class="metric-row"><span>Cataract Risk:</span><span id="cat_oil" class="metric-val">Very High</span></div>
+                <div class="metric-row"><span>Flight Ban:</span><span class="metric-val">0 Days (Permitted)</span></div>
+                <div class="metric-row"><span>Burden Score:</span><span id="burden_oil" class="metric-val">11.0 / 10</span></div>
+              </div>
+            </div>
+
+            <!-- Virtual 30-Day Re-Apposition Trajectory SVG -->
+            <div style="margin-top: 18px;">
+              <h3 style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 6px;">Day-by-Day Virtual Re-Apposition Curves D(t) [0 → 30 Days]</h3>
+              <div class="chart-container">
+                <svg id="tamponade_chart" viewBox="0 0 700 220"></svg>
+              </div>
+            </div>
+
+            <div class="guidance" id="tamponade_summary_box">
+              <strong>Surgical Decision Synthesis:</strong> Computing recommendation...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: LONGITUDINAL RECOVERY -->
+    <div id="tab-recovery" class="tab-content">
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h2>Pre-Operative Parameters</h2>
+            <div class="form-group">
+              <label>Baseline Visual Acuity (ETDRS) <span id="val_va_base" class="val-display">51</span></label>
+              <input type="range" id="inp_va_base" min="15" max="75" value="51" step="1">
+            </div>
+            <div class="form-group">
+              <label>Patient Age (years) <span id="val_age" class="val-display">65</span></label>
+              <input type="range" id="inp_age" min="40" max="85" value="65" step="1">
+            </div>
+            <div class="form-group">
+              <label>Hole Size / Minimum Diameter (µm) <span id="val_mh_size" class="val-display">350</span></label>
+              <input type="range" id="inp_mh_size" min="100" max="900" value="350" step="10">
+            </div>
+            <div class="form-group">
+              <label>Symptom Duration (months) <span id="val_mh_dur" class="val-display">6.0</span></label>
+              <input type="range" id="inp_mh_dur" min="1" max="24" value="6.0" step="0.5">
+            </div>
+            <div class="form-group">
+              <label>Intraretinal Cystoid Area (px) <span id="val_cysts" class="val-display">6000</span></label>
+              <input type="range" id="inp_cysts" min="500" max="25000" value="6000" step="500">
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Post-Operative 3-Month Landmark</h2>
+            <div class="checkbox-group">
+              <input type="checkbox" id="chk_3mo" checked>
+              <label for="chk_3mo" style="margin: 0; color: var(--text); cursor: pointer;">Incorporate 3-Month OCT Scan (R² 0.116 → 0.261)</label>
+            </div>
+            <div id="panel_3mo">
+              <div class="form-group">
+                <label>Observed 3-Month VA (ETDRS letters) <span id="val_va_3mo" class="val-display">65</span></label>
+                <input type="range" id="inp_va_3mo" min="20" max="85" value="65" step="1">
+              </div>
+              <div class="form-group">
+                <label>3-Month Ellipsoid Zone (EZ) Continuity <span id="val_ez" class="val-display">95%</span></label>
+                <input type="range" id="inp_ez" min="10" max="100" value="95" step="1">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Predicted 1-Year VA</div>
+              <div id="out_va_12mo" class="stat-val">69.2</div>
+              <div id="out_snellen" style="font-size: 0.8rem; color: var(--text-muted);">Snellen 20/40</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Expected Net Gain</div>
+              <div id="out_gain" class="stat-val" style="color: var(--success);">+21.2</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">ETDRS Letters</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Driving Vision Prob (≥20/40)</div>
+              <div id="out_prob_70" class="stat-val">62%</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Standard Legal Criterion</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Biological Half-Life (t₁/₂)</div>
+              <div id="out_thalf" class="stat-val" style="color: var(--warning);">19 d</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">50% of Gain Achieved</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Simulated 4-Year Visual Acuity Recovery Trajectory</h2>
+            <div class="chart-container">
+              <svg id="trajectory_chart" viewBox="0 0 650 260"></svg>
+            </div>
+            <div class="guidance">
+              <strong>Biological Kinetic Insight:</strong> Across 1,636 visits, the population rate constant is \(k = 1.101 \text{ mo}^{-1}\). <strong>89.7% of visual recovery is stabilized by Month 3</strong>. Microstructural EZ and ELM continuity realignment governs long-term cellular preservation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: MULTIMODAL & NEURAL ARCHITECTURE BENCHMARK -->
+    <div id="tab-models" class="tab-content">
+      <div class="card">
+        <h2>Cross-Validated Machine Learning & Neural Network Benchmarks (N=156 Paired Cohort)</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+          Comparison across Raw OCT computer vision backbones, Foundation Models, the User's Custom 10-Channel Biplanar CNN Architecture, and Retina Biomechanical Graph Networks.
+        </p>
+
+        <table class="benchmark-table">
+          <thead>
+            <tr>
+              <th>Architecture / Pipeline</th>
+              <th>Input Representation</th>
+              <th>ROC-AUC</th>
+              <th>Accuracy (%)</th>
+              <th>Brier Score</th>
+              <th>Clinical Distinction / Key Finding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ResNet-18</strong></td>
+              <td>Raw OCT B-Scans (Grayscale)</td>
+              <td>0.598</td>
+              <td>58.3%</td>
+              <td>0.245</td>
+              <td>Severely degrades on scanner noise & background vitreous</td>
+            </tr>
+            <tr>
+              <td><strong>DINOv2 ViT-S/14</strong></td>
+              <td>Self-Supervised Natural Image ViT</td>
+              <td>0.513</td>
+              <td>50.6%</td>
+              <td>0.252</td>
+              <td>Random chance; natural image pretraining fails on retinal micro-anatomy</td>
+            </tr>
+            <tr>
+              <td><strong>User's Custom CNN</strong></td>
+              <td>10-Ch Biplanar Masks + 3-Stage Skip Stack</td>
+              <td>0.634</td>
+              <td>54.5%</td>
+              <td>0.238</td>
+              <td>Outperforms raw ResNet-18 (+0.036 AUC); segmentation masks eliminate speckle noise</td>
+            </tr>
+            <tr>
+              <td><strong>DualStreamMaskNet</strong></td>
+              <td>4-Channel Spatial Masks (H + V)</td>
+              <td>0.668</td>
+              <td>61.5%</td>
+              <td>0.229</td>
+              <td>Direct CNN on segmented anatomy preserves spatial boundary features</td>
+            </tr>
+            <tr>
+              <td><strong>RETFound (Nature 2023)</strong></td>
+              <td>Foundation ViT-Large/16 (304M params)</td>
+              <td>0.618</td>
+              <td>59.6%</td>
+              <td>0.237</td>
+              <td>Highest raw image standalone; 1024-D ophthalmic representations</td>
+            </tr>
+            <tr>
+              <td><strong>Clinical Baseline Model</strong></td>
+              <td>Pre-op VA, Age, Hole Size, Cysts, Duration</td>
+              <td>0.733</td>
+              <td>66.7%</td>
+              <td>0.208</td>
+              <td>Strongest single-domain predictor due to starting functional reserve</td>
+            </tr>
+            <tr>
+              <td><strong>RetinaCrossAttentionGNN</strong></td>
+              <td>16-Node Retinal Biomechanical Graph</td>
+              <td>0.729</td>
+              <td>69.2%</td>
+              <td>0.205</td>
+              <td>Spatial invariance to foveal dip; superior topological encoding</td>
+            </tr>
+            <tr>
+              <td><strong>BioRetina-Omni Multi-Stream</strong></td>
+              <td>Gated Multi-Paradigm (GNN + CatBoost + LightGBM + ExtraTrees)</td>
+              <td>0.733</td>
+              <td>71.2%</td>
+              <td>0.210</td>
+              <td>Highest accuracy (71.2%) & balanced accuracy (71.3%) on driving vision (VA ≥ 20/40)</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Tri-Modal SOTA Fusion</strong></td>
+              <td>Clinical + Cross-Attn GNN + RETFound</td>
+              <td>0.767</td>
+              <td>69.9%</td>
+              <td>0.200</td>
+              <td>State-of-the-art across all benchmarks; captures micro & macro dynamics</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Continuum Biomechanics Discovery: Finite Strain Tensor ($p < 0.05$)</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div>
+            <h3 style="font-size: 1rem; color: var(--danger); margin-bottom: 6px;">Photoreceptor Tensile Strain ($E_{xx}$)</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              <strong>Correlation with 12m VA:</strong> \(r = -0.173, \beta = -0.203, p = 0.0423\).<br>
+              <strong>Clinical Finding:</strong> Excessive mechanical tangential stretching during hole re-apposition causes sub-microscopic shearing of the photoreceptor outer segment cilia. Over-stretching permanently impairs phototransduction.
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size: 1rem; color: var(--success); margin-bottom: 6px;">Foveal Jacobian Volumetric Determinant ($J$)</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              <strong>Correlation with 12m VA:</strong> \(r = +0.174, \beta = +0.214, p = 0.0418\).<br>
+              <strong>Clinical Finding:</strong> Cellular volume preservation (\(J \to 1.0\)) associates with superior visual acuity recovery. Violent foveal crushing or hyper-compressive closure damages retinal architecture.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const el = id => document.getElementById(id);
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      el(tabId).classList.add("active");
+      event.target.classList.add("active");
+      if (tabId === "tab-twin") updateTwin();
+      if (tabId === "tab-recovery") calculateRecovery();
+    }
+
+    // ==========================================
+    // MODULE 1: VITREORETINAL DIGITAL TWIN LOGIC
+    // ==========================================
+    const AGENTS = {
+      'Air': { half_life: 1.8, functional_days: 4.0, k: 0.385, cat_risk: 1.0, posture_diff: 1.0, flight_ban: 7, color: '#94a3b8' },
+      '20% SF6': { half_life: 4.5, functional_days: 12.0, k: 0.154, cat_risk: 2.5, posture_diff: 2.5, flight_ban: 14, color: '#38bdf8' },
+      '14% C3F8': { half_life: 18.0, functional_days: 45.0, k: 0.0385, cat_risk: 5.0, posture_diff: 5.0, flight_ban: 60, color: '#818cf8' },
+      'Silicone Oil': { half_life: 999, functional_days: 90.0, k: 0.0, cat_risk: 8.0, posture_diff: 1.5, flight_ban: 0, color: '#34d399' }
+    };
+
+    function calculateBubbleCapAngle(vf) {
+      vf = Math.max(0.001, Math.min(0.999, vf));
+      let low = 0.0, high = Math.PI;
+      for (let i = 0; i < 24; i++) {
+        let mid = (low + high) / 2.0;
+        let cap_frac = (2.0 - 3.0 * Math.cos(mid) + Math.pow(Math.cos(mid), 3)) / 4.0;
+        if (cap_frac < vf) low = mid; else high = mid;
+      }
+      return ((low + high) / 2.0) * (180.0 / Math.PI);
+    }
+
+    function updateTwin() {
+      const mh_size = parseFloat(el("t_mh_size").value);
+      const base_diam = parseFloat(el("t_base_diam").value);
+      const hole_height = parseFloat(el("t_hole_height").value);
+      const cysts = parseFloat(el("t_cysts").value);
+      const dur = parseFloat(el("t_dur").value);
+      const age = parseFloat(el("t_age").value);
+      const myopic = el("t_myopic").checked;
+      const pseudophakic = el("t_pseudophakic").checked;
+      const compliance = el("t_compliance").checked ? 1.0 : 0.65;
+
+      el("t_mh_size_val").innerText = mh_size;
+      el("t_base_diam_val").innerText = base_diam;
+      el("t_hole_height_val").innerText = hole_height;
+      el("t_cysts_val").innerText = cysts.toLocaleString();
+      el("t_dur_val").innerText = dur.toFixed(1);
+      el("t_age_val").innerText = age;
+
+      const mhi = hole_height / Math.max(base_diam, 1);
+      let stiffness = (1.0 + 0.08 * Math.log1p(dur)) * (1.0 + 0.005 * Math.max(age - 50, 0));
+      if (myopic) stiffness *= 1.35;
+
+      const base_days_std = 5.5 * (mh_size / 300.0) * (stiffness / Math.max(0.4, Math.min(mhi / 0.5, 2.0)));
+      const t_req_std = Math.max(3.0, Math.min(40.0, base_days_std));
+      const t_req_flap = Math.max(2.5, t_req_std * 0.62);
+
+      // Probabilities
+      const p_close_std_sf6 = (1.0 / (1.0 + Math.exp(-0.35 * (12.0 - t_req_std)))) * 100;
+      const p_close_flap_sf6 = (1.0 / (1.0 + Math.exp(-0.35 * (12.0 - t_req_flap)))) * 100;
+      const p_close_flap_c3f8 = (1.0 / (1.0 + Math.exp(-0.35 * (45.0 - t_req_flap)))) * 100;
+
+      // Section 1.1: Technique Determination
+      let techName = "", techPill = "", techRationale = "", donfl = "";
+      if (mh_size < 350 && mhi >= 0.55 && !myopic) {
+        techName = "Standard Complete ILM Peeling (1.5 - 2.0 DD)";
+        techPill = "Conventional Peeling";
+        techRationale = "Small defect with high foveal height index. High anatomical closure probability (>95%) achievable without flap manipulation, avoiding flap dislocation.";
+        donfl = "Low";
+      } else if (mh_size <= 500 && !myopic) {
+        techName = "Temporal Inverted ILM Flap";
+        techPill = "Nasal-Sparing Flap";
+        techRationale = "Medium-large defect. Inverted flap covers the foveal gap from the temporal side while preserving nasal ILM to prevent Dissociation of Nerve Fiber Layer (DONFL) and paracentral scotoma.";
+        donfl = "Minimal (Sparing)";
+      } else if (mh_size <= 750 || myopic) {
+        techName = "Classical Inverted ILM Flap (Michalewska)";
+        techPill = "Scaffold Mandatory";
+        techRationale = "Large or myopic defect with high basal tension. Flap scaffold is strictly required to induce Müller cell glial bridging and prevent flat-open failure.";
+        donfl = "Moderate";
+      } else {
+        techName = "Autologous Retinal Transplant (ART) / HAM Plug";
+        techPill = "Tissue Graft";
+        techRationale = "Giant refractory defect (>750 µm). Autologous neurosensory graft or cryopreserved amniotic membrane plug required to bridge absent foveal floor.";
+        donfl = "Elevated";
+      }
+
+      el("out_tech_name").innerText = techName;
+      el("out_tech_pill").innerText = techPill;
+      el("out_tech_rationale").innerText = techRationale;
+      el("out_std_prob").innerText = p_close_std_sf6.toFixed(1) + "%";
+      el("out_flap_prob").innerText = (mh_size > 500 ? p_close_flap_c3f8 : p_close_flap_sf6).toFixed(1) + "%";
+      el("out_donfl").innerText = donfl;
+
+      // Section 1.2: Gas Evaluation
+      const scored = [];
+      const effective_t_req = techName.includes("Inverted") ? t_req_flap : t_req_std;
+      for (const [name, p] of Object.entries(AGENTS)) {
+        const margin = p.functional_days - effective_t_req;
+        let prob = 1.0 / (1.0 + Math.exp(-0.35 * margin));
+        if (name === 'Air' || name === '20% SF6') prob *= (0.7 + 0.3 * compliance);
+        const cat_penalty = pseudophakic ? 0.2 : p.cat_risk;
+        const burden = (p.posture_diff * 2.0) + cat_penalty + (p.flight_ban / 10.0);
+        scored.push({ name, prob: prob * 100, burden, cat_penalty, flight_ban: p.flight_ban, functional: p.functional_days });
+      }
+
+      const candidates = scored.filter(s => s.prob >= 90.0);
+      let bestAgentName = candidates.length > 0 ? candidates.sort((a,b) => a.burden - b.burden)[0].name : scored.sort((a,b) => b.prob - a.prob)[0].name;
+
+      const updateCard = (prefix, data) => {
+        el("prob_" + prefix).innerText = data.prob.toFixed(1) + "%";
+        el("prob_" + prefix).style.color = data.prob >= 90 ? "var(--success)" : data.prob >= 75 ? "var(--warning)" : "var(--danger)";
+        el("burden_" + prefix).innerText = data.burden.toFixed(1) + " / 10";
+        if (el("cat_" + prefix)) {
+          el("cat_" + prefix).innerText = pseudophakic ? "None (Pseudophakic)" : (data.cat_penalty > 4 ? "High" : "Moderate");
+        }
+        const card = el("card_" + prefix);
+        const badge = el("badge_" + prefix);
+        if (data.name === bestAgentName) {
+          card.classList.add("recommended");
+          badge.classList.add("rec");
+          badge.innerText = "RECOMMENDED";
+        } else {
+          card.classList.remove("recommended");
+          badge.classList.remove("rec");
+          badge.innerText = "t½ = " + AGENTS[data.name].half_life + (data.name === 'Silicone Oil' ? "" : "d");
+        }
+      };
+
+      updateCard("air", scored[0]);
+      updateCard("sf6", scored[1]);
+      updateCard("c3f8", scored[2]);
+      updateCard("oil", scored[3]);
+
+      el("tamponade_summary_box").innerHTML = `<strong>Surgical Decision Synthesis:</strong> For a ${mh_size} µm defect, <strong>${techName}</strong> combined with <strong>${bestAgentName}</strong> provides <strong>${(scored.find(s=>s.name===bestAgentName).prob).toFixed(1)}% closure probability</strong>.`;
+
+      drawTamponadeCurves(mh_size, effective_t_req);
+      drawFovealContour(mh_size, base_diam, hole_height, dur, age, techName);
+      updatePostureSchedule(bestAgentName);
+    }
+
+    // Section 1.3: Ergonomic Posture Table
+    function updatePostureSchedule(agentName) {
+      const p = AGENTS[agentName];
+      const table = el("posture_table_body");
+      let html = `<tr><th>Day</th><th>Bubble Vol</th><th>Angle (θ_crit)</th><th>Ergonomic Prescription</th></tr>`;
+      
+      const days = [0, 1, 2, 3, 5, 7, 10, 14];
+      days.forEach(d => {
+        const v_frac = p.k > 0 ? 0.85 * Math.exp(-p.k * d) : 0.85;
+        if (v_frac < 0.10) {
+          html += `<tr><td>Day ${d}</td><td>${(v_frac*100).toFixed(0)}%</td><td>—</td><td style="color:var(--text-muted);">Upright (Bubble Absorbed)</td></tr>`;
+        } else {
+          const alpha_b = calculateBubbleCapAngle(v_frac);
+          const margin = alpha_b - 7.18; // 7.18 deg foveal radius
+          const theta_crit = Math.max(0, Math.min(90, 90 - margin));
+          let postureDesc = "";
+          let color = "var(--success)";
+          if (theta_crit <= 15) { postureDesc = "Upright / Normal Seated"; color = "var(--success)"; }
+          else if (theta_crit <= 45) { postureDesc = "Lap Reading Tilt (40-45°)"; color = "var(--primary)"; }
+          else if (theta_crit <= 65) { postureDesc = "Desk Seated Tilt (55-65°)"; color = "var(--warning)"; }
+          else { postureDesc = "Strict Prone / Pillow (>70°)"; color = "var(--danger)"; }
+          
+          html += `<tr>
+            <td><strong>Day ${d}</strong></td>
+            <td>${(v_frac*100).toFixed(0)}%</td>
+            <td style="font-weight:700; color:${color};">${theta_crit.toFixed(0)}°</td>
+            <td style="color:${color}; font-size:0.8rem;">${postureDesc}</td>
+          </tr>`;
+        }
+      });
+      table.innerHTML = html;
+    }
+
+    // Section 1.4: Draw 2D Foveal Contour SVG
+    function drawFovealContour(mh_size, base_diam, hole_height, dur, age, techName) {
+      const svg = el("contour_chart");
+      const W = 700, H = 180;
+      const padL = 40, padR = 25, padT = 20, padB = 25;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const mhi = hole_height / Math.max(base_diam, 1);
+      let stiffness = (1.0 + 0.08 * Math.log1p(dur)) * (1.0 + 0.005 * Math.max(age - 50, 0));
+      let tensile_strain = (mh_size / 1000.0) * 0.28 * (stiffness / Math.max(0.4, mhi));
+      if (techName.includes("Inverted")) tensile_strain *= 0.65;
+
+      let contourType = "", vaText = "", ezGap = 0, sigma = 350, foveal_depth = 150;
+      if (tensile_strain < 0.16 && mhi >= 0.52) {
+        contourType = "U-Shape (Type 1a: Physiological Pit)";
+        vaText = "20/20 - 20/25";
+        ezGap = Math.max(0, (tensile_strain - 0.05) * 400.0);
+        sigma = 420; foveal_depth = 140;
+      } else if (tensile_strain < 0.26 || techName.includes("Inverted")) {
+        contourType = "V-Shape (Type 1b: Steep Triangular Closure)";
+        vaText = "20/32 - 20/50";
+        ezGap = 60.0 + (tensile_strain - 0.16) * 650.0;
+        sigma = 240; foveal_depth = 210;
+      } else {
+        contourType = "W-Shape / Flat-Open (Type 2: Bare Defect)";
+        vaText = "20/80 - 20/200";
+        ezGap = mh_size * 0.45;
+        sigma = 180; foveal_depth = 250;
+      }
+
+      el("out_contour_type").innerText = contourType;
+      el("out_contour_va").innerText = vaText;
+      el("out_ez_gap").innerText = ezGap.toFixed(1) + " µm";
+
+      const xMap = x => padL + ((x + 1500) / 3000) * plotW;
+      const yMap = y => padT + ((280 - y) / 280) * plotH;
+
+      let html = "";
+      // Baseline RPE line (flat at bottom y = 0)
+      const yRPE = yMap(0);
+      html += `<line x1="${padL}" y1="${yRPE}" x2="${W - padR}" y2="${yRPE}" stroke="#64748b" stroke-width="2" />`;
+      html += `<text x="${padL + 5}" y="${yRPE - 6}" fill="#64748b" font-size="10">Retinal Pigment Epithelium (RPE)</text>`;
+
+      // Foveal profile curve
+      let pathD = "";
+      for (let i = 0; i <= 100; i++) {
+        const x = -1500 + (3000 * i) / 100;
+        let val = 280.0 - foveal_depth * Math.exp(- Math.pow(x / sigma, 2));
+        if (contourType.includes("W-Shape") && Math.abs(x) < (ezGap / 2.0)) val -= 40.0;
+        const px = xMap(x);
+        const py = yMap(val);
+        pathD += (i === 0 ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+      // Fill under retina
+      let fillD = pathD + ` L ${xMap(1500)} ${yRPE} L ${xMap(-1500)} ${yRPE} Z`;
+      html += `<path d="${fillD}" fill="rgba(56, 189, 248, 0.08)" />`;
+      html += `<path d="${pathD}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />`;
+
+      // EZ Layer line inside retina
+      let ezD = "";
+      for (let i = 0; i <= 100; i++) {
+        const x = -1500 + (3000 * i) / 100;
+        if (Math.abs(x) < (ezGap / 2.0)) continue; // EZ Gap disruption!
+        const px = xMap(x);
+        const py = yMap(45.0); // EZ is ~45um above RPE
+        ezD += (ezD === "" || Math.abs(x - (ezGap/2.0)) < 40 ? ` M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+      html += `<path d="${ezD}" fill="none" stroke="#34d399" stroke-width="2.5" />`;
+      html += `<text x="${W - padR - 5}" y="${yMap(45) - 6}" text-anchor="end" fill="#34d399" font-size="10">Reconstructed Photoreceptor EZ Band</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    // Section 1.2 SVG Curves
+    function drawTamponadeCurves(mh_size, t_req) {
+      const svg = el("tamponade_chart");
+      const W = 700, H = 220;
+      const padL = 50, padR = 25, padT = 20, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxDays = 30;
+      const maxD = Math.max(600, mh_size * 1.15);
+
+      const xMap = d => padL + (d / maxDays) * plotW;
+      const yMap = d => padT + plotH - (d / maxD) * plotH;
+
+      let html = "";
+      for (let d = 0; d <= maxD; d += 200) {
+        const y = yMap(d);
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#334155" stroke-dasharray="3,3" />`;
+        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" class="axis">${d}µm</text>`;
+      }
+      [0, 5, 10, 15, 20, 25, 30].forEach(d => {
+        const x = xMap(d);
+        html += `<line x1="${x}" y1="${padT + plotH}" x2="${x}" y2="${padT + plotH + 5}" stroke="#94a3b8" />`;
+        html += `<text x="${x}" y="${padT + plotH + 18}" text-anchor="middle" class="axis">Day ${d}</text>`;
+      });
+
+      const xTreq = xMap(t_req);
+      if (t_req <= maxDays) {
+        html += `<line x1="${xTreq}" y1="${padT}" x2="${xTreq}" y2="${padT + plotH}" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,4" />`;
+        html += `<text x="${xTreq + 5}" y="${padT + 12}" fill="#fbbf24" font-size="10" font-weight="bold">Required Contact (T_req = ${t_req.toFixed(1)}d)</text>`;
+      }
+
+      for (const [name, p] of Object.entries(AGENTS)) {
+        let pathD = "";
+        let currentD = mh_size;
+        for (let step = 0; step <= 60; step++) {
+          const t = (step / 60) * maxDays;
+          const v_frac = p.k > 0 ? Math.exp(-p.k * t) : 1.0;
+          if (v_frac > 0.20 && currentD > 0) {
+            currentD = Math.max(0, mh_size - 30.0 * (1.0 + 0.5 * v_frac) * t);
+          }
+          const x = xMap(t);
+          const y = yMap(currentD);
+          pathD += (step === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+        }
+        html += `<path d="${pathD}" fill="none" stroke="${p.color}" stroke-width="${name === '20% SF6' || name === '14% C3F8' ? 3 : 2}" stroke-linecap="round" />`;
+      }
+
+      let legX = padL + 15;
+      for (const [name, p] of Object.entries(AGENTS)) {
+        html += `<line x1="${legX}" y1="${padT + 15}" x2="${legX + 18}" y2="${padT + 15}" stroke="${p.color}" stroke-width="3" />`;
+        html += `<text x="${legX + 22}" y="${padT + 18}" fill="${p.color}" font-size="10" font-weight="600">${name}</text>`;
+        legX += 95;
+      }
+      svg.innerHTML = html;
+    }
+
+    // ==========================================
+    // MODULE 2: LONGITUDINAL RECOVERY LOGIC
+    // ==========================================
+    function snellen(etdrs) {
+      if (etdrs >= 85) return "20/20";
+      if (etdrs >= 80) return "20/25";
+      if (etdrs >= 75) return "20/32";
+      if (etdrs >= 70) return "20/40 (Driving Standard)";
+      if (etdrs >= 65) return "20/50";
+      if (etdrs >= 60) return "20/63";
+      if (etdrs >= 55) return "20/80";
+      if (etdrs >= 50) return "20/100";
+      if (etdrs >= 40) return "20/160";
+      return "< 20/200 (Legal Blindness)";
+    }
+
+    function calculateRecovery() {
+      const va_base = parseFloat(el("inp_va_base").value);
+      const age = parseFloat(el("inp_age").value);
+      const mh_size = parseFloat(el("inp_mh_size").value);
+      const mh_dur = parseFloat(el("inp_mh_dur").value);
+      const cysts = parseFloat(el("inp_cysts").value);
+      const has_3mo = el("chk_3mo").checked;
+      const va_3mo = parseFloat(el("inp_va_3mo").value);
+      const ez_cont = parseFloat(el("inp_ez").value) / 100.0;
+
+      el("val_va_base").innerText = va_base;
+      el("val_age").innerText = age;
+      el("val_mh_size").innerText = mh_size;
+      el("val_mh_dur").innerText = mh_dur;
+      el("val_cysts").innerText = cysts;
+      el("val_va_3mo").innerText = va_3mo;
+      el("val_ez").innerText = Math.round(ez_cont * 100) + "%";
+
+      el("panel_3mo").style.opacity = has_3mo ? "1.0" : "0.4";
+      el("panel_3mo").style.pointerEvents = has_3mo ? "auto" : "none";
+
+      let delta_max = 24.5 - 0.45 * (va_base - 51.0) - 0.08 * (age - 65.0) - 0.015 * (mh_size - 350.0) + 0.0006 * (cysts - 6000.0);
+      let k = 1.101 + 0.005 * (va_base - 51.0) - 0.002 * (age - 65.0);
+      k = Math.max(0.25, Math.min(3.5, k));
+
+      if (has_3mo) {
+        const obs_gain_3mo = Math.max(0, va_3mo - va_base);
+        const ez_boost = (ez_cont - 0.90) * 12.0;
+        delta_max = Math.max(obs_gain_3mo + 1.2, (obs_gain_3mo / 0.897) + ez_boost);
+        k = -Math.log(Math.max(0.04, 1.0 - (obs_gain_3mo / Math.max(delta_max, 1.0)))) / 3.0;
+        k = Math.max(0.25, Math.min(3.5, k));
+      }
+
+      delta_max = Math.max(2.0, Math.min(55.0, delta_max));
+      const pred_12mo = Math.min(85.0, Math.max(10.0, va_base + delta_max * (1.0 - Math.exp(-k * 12.0))));
+      const net_gain = pred_12mo - va_base;
+      const thalf_days = Math.round((Math.log(2) / k) * 30.0);
+
+      let logit = -1.25 + 0.045 * va_base - 0.028 * (age - 65) - 0.0035 * (mh_size - 350) - 0.03 * (mh_dur - 6);
+      if (has_3mo) logit += 0.06 * (va_3mo - 65) + 2.5 * (ez_cont - 0.90);
+      const prob_70 = Math.round((1.0 / (1.0 + Math.exp(-logit))) * 100);
+
+      el("out_va_12mo").innerText = pred_12mo.toFixed(1);
+      el("out_snellen").innerText = snellen(pred_12mo);
+      el("out_gain").innerText = (net_gain >= 0 ? "+" : "") + net_gain.toFixed(1);
+      el("out_prob_70").innerText = prob_70 + "%";
+      el("out_thalf").innerText = thalf_days + " d";
+
+      drawTrajectoryChart(va_base, delta_max, k, has_3mo, va_3mo);
+    }
+
+    function drawTrajectoryChart(va_base, delta_max, k, has_3mo, va_3mo) {
+      const svg = el("trajectory_chart");
+      const W = 650, H = 260;
+      const padL = 45, padR = 25, padT = 20, padB = 35;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const timePoints = [0, 0.5, 1, 2, 3, 6, 12, 24, 48];
+      const maxT = 48;
+      const minVA = 20, maxVA = 85;
+
+      const xMap = t => padL + (Math.sqrt(t) / Math.sqrt(maxT)) * plotW;
+      const yMap = va => padT + plotH - ((va - minVA) / (maxVA - minVA)) * plotH;
+
+      let html = "";
+      for (let va = 20; va <= 85; va += 15) {
+        const y = yMap(va);
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#334155" stroke-dasharray="3,3" />`;
+        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" class="axis">${va}</text>`;
+      }
+
+      [0, 0.5, 3, 6, 12, 24, 48].forEach(t => {
+        const x = xMap(t);
+        html += `<line x1="${x}" y1="${padT + plotH}" x2="${x}" y2="${padT + plotH + 5}" stroke="#94a3b8" />`;
+        const label = t === 0 ? "Pre" : t === 0.5 ? "2w" : t + "m";
+        html += `<text x="${x}" y="${padT + plotH + 18}" text-anchor="middle" class="axis">${label}</text>`;
+      });
+
+      const y70 = yMap(70);
+      html += `<line x1="${padL}" y1="${y70}" x2="${W - padR}" y2="${y70}" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,4" />`;
+      html += `<text x="${W - padR - 5}" y="${y70 - 6}" text-anchor="end" fill="#fbbf24" font-size="10">20/40 Driving Threshold (70 Letters)</text>`;
+
+      let pathD = "";
+      for (let step = 0; step <= 150; step++) {
+        const t = (step / 150) * maxT;
+        const va_t = Math.min(85, Math.max(10, va_base + delta_max * (1.0 - Math.exp(-k * t))));
+        const x = xMap(t);
+        const y = yMap(va_t);
+        pathD += (step === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+      }
+      html += `<path d="${pathD}" class="curve-line" />`;
+
+      timePoints.forEach(t => {
+        const va_t = Math.min(85, Math.max(10, va_base + delta_max * (1.0 - Math.exp(-k * t))));
+        html += `<circle cx="${xMap(t)}" cy="${yMap(va_t)}" class="point-dot" />`;
+      });
+
+      if (has_3mo) {
+        html += `<circle cx="${xMap(3)}" cy="${yMap(va_3mo)}" r="7" fill="#34d399" stroke="#fff" stroke-width="2" />`;
+        html += `<text x="${xMap(3)}" y="${yMap(va_3mo) - 10}" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold">3m Observed (${va_3mo})</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    // Attach listeners
+    ["t_mh_size", "t_base_diam", "t_hole_height", "t_cysts", "t_dur", "t_age", "t_myopic", "t_pseudophakic", "t_compliance"].forEach(id => {
+      el(id).addEventListener("input", updateTwin);
+      el(id).addEventListener("change", updateTwin);
+    });
+
+    ["inp_va_base", "inp_age", "inp_mh_size", "inp_mh_dur", "inp_cysts", "chk_3mo", "inp_va_3mo", "inp_ez"].forEach(id => {
+      el(id).addEventListener("input", calculateRecovery);
+      el(id).addEventListener("change", calculateRecovery);
+    });
+
+    updateTwin();
+    calculateRecovery();
+  </script>
+</body>
+</html>

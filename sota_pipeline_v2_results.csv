@@ -1,0 +1,11 @@
+Model,AUC,Accuracy,Balanced_Acc,Sensitivity,Specificity,F1,Brier
+Prior: Clinical-Only LR,0.707,66.0,65.1,77.4,52.8,0.71,0.217
+Prior: Clinical-Only RF,0.666,64.7,64.3,70.2,58.3,0.682,0.229
+Ours: Full-Feature HGBM (Gap 1+2+Cysts),0.669,60.9,60.0,71.4,48.6,0.663,0.242
+Ours: Full-Feature ExtraTrees,0.703,65.4,64.5,76.2,52.8,0.703,0.221
+Ours: Cross-Attention Retinal GNN,0.728,69.2,69.0,71.4,66.7,0.714,0.271
+Ours: RETFound-PCA LR,0.599,57.7,57.3,61.9,52.8,0.612,0.262
+Ours: Stack (HGBM + GNN),0.685,62.8,62.2,70.2,54.2,0.67,0.243
+Ours: Stack (HGBM + ET + GNN),0.698,64.1,63.4,72.6,54.2,0.685,0.228
+Ours: SOTA Stack (HGBM+ET+GNN+RETFound),0.706,63.5,62.9,70.2,55.6,0.674,0.221
+Ours: Brier-Weighted Ensemble,0.697,64.1,63.4,72.6,54.2,0.685,0.224

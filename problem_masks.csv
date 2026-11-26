@@ -1,0 +1,5 @@
+Timepoint,Filename,Width,Height,Unique_Classes,Num_Classes,Valid
+baseline,425_baseline_V.png,749,500,"[0, 1, 2, 3, 4, 5, 8, 9]",8,True
+baseline,279_baseline_V.png,750,499,"[0, 1, 2, 3, 4, 5, 6, 8, 9]",9,True
+baseline,169_baseline_H.png,749,501,"[0, 1, 2, 3, 4, 5, 6]",7,True
+baseline,10_baseline_V.png,750,499,"[0, 1, 2, 3, 4, 5]",6,True

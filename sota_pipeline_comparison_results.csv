@@ -1,0 +1,11 @@
+Model,AUC,Accuracy,Balanced_Acc,Sensitivity,Specificity,F1,Brier
+Prior Literature: Clinical-Only LR,0.694,63.5,62.4,76.2,48.6,0.692,0.222
+Prior Literature: Clinical-Only RF,0.667,66.0,65.5,72.6,58.3,0.697,0.229
+Prior Literature: Clinical-Only GBM,0.664,63.5,63.1,67.9,58.3,0.667,0.249
+Prior Literature: Naive Late Fusion,0.675,67.3,66.6,76.2,56.9,0.715,0.226
+Ours: Clin + Engineered HGBM,0.656,62.2,61.6,69.0,54.2,0.663,0.235
+Ours: Clin + Eng + 3mo ELM/EZ HGBM,0.607,59.0,58.2,67.9,48.6,0.64,0.253
+Ours: Cross-Attention Retinal GNN,0.728,69.2,69.0,71.4,66.7,0.714,0.271
+Ours: Stack-A (HGBM + GNN),0.693,64.7,63.9,75.0,52.8,0.696,0.225
+Ours: Stack-B (PostopHGBM + GNN),0.654,64.7,63.8,76.2,51.4,0.699,0.24
+Ours: SOTA Stack (HGBM+Postop+GNN+RETFound),0.689,67.9,67.2,77.4,56.9,0.722,0.226

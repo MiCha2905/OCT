@@ -1,0 +1,9 @@
+Model_Key,Model_Name,ROC_AUC,Accuracy,Balanced_Accuracy,Sensitivity,Specificity,F1_Score,Brier_Score,Optimal_Threshold
+venkatesh_rf,Venkatesh et al. (2024): Random Forest on OCT Morphometrics,0.5968,51.35,60.04,46.5,73.58,0.6108,0.1673,0.706
+clinical_lr,Prior Literature: Multivariable Logistic Regression,0.5349,67.57,57.38,73.25,41.51,0.7876,0.2424,0.462
+gradient_boost_xgb,Advanced Gradient Boosting: Tuned XGBoost,0.5308,60.47,56.01,62.96,49.06,0.7234,0.2166,0.55
+lightgbm_classifier,Advanced Gradient Boosting: Tuned LightGBM,0.5791,58.11,59.73,57.2,62.26,0.6915,0.2029,0.617
+catboost_classifier,Biophysical Regularized Boosting: Tuned CatBoost,0.5666,45.27,57.08,38.68,75.47,0.5371,0.1819,0.724
+extratrees_ensemble,Extremely Randomized Trees (Extra-Trees),0.5606,47.3,56.84,41.98,71.7,0.5667,0.212,0.58
+support_vector_rbf,Support Vector Machine (RBF Kernel with Platt Scaling),0.5633,82.09,50.0,100.0,0.0,0.9017,0.1463,0.5
+bioretina_omni,Proposed BioRetina-Omni Multi-Paradigm Ensemble,0.584,45.61,59.5,37.86,81.13,0.5333,0.1743,0.711
